@@ -44,15 +44,17 @@ const features = [
 ---
 
 <section id="features">
-    <h2 class="highlight eyebrow">Fonctionnalités</h2>
-    <h3 class="tagline">Tout ce qu’il te faut avant de pousser la porte.</h3>
+    <h2 class="highlight eyebrow" data-aos="fade-up">Fonctionnalités</h2>
+    <h3 class="tagline" data-aos="fade-up" data-aos-delay="100">Tout ce qu’il te faut avant de pousser la porte.</h3>
 
     <div class="grid">
-        {features.map(({ icon, title, description }) => (
+        {features.map(({ icon, title, description }, i) => (
             <Card
                 icon={icon}
                 title={title}
                 description={description}
+                data-aos="zoom-in-up"
+                data-aos-delay={(i % 3) * 120 + Math.floor(i / 3) * 60}
             />
         ))}
     </div>

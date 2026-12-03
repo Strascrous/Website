@@ -11,22 +11,22 @@ const stats = [
 ---
 
 <section id="cities">
-    <div class="container">
+    <div class="container" data-aos="fade-up" data-aos-duration="900">
         <div class="left">
-            <h2 class="highlight eyebrow">Partout en France</h2>
-            <h3 class="tagline">Né à Strasbourg, disponible partout</h3>
-            <p>À la base faite pour Strasbourg, l’application s’est ouverte à tout le pays : choisis ta ville, ton Resto U’ est là.</p>
+            <h2 class="highlight eyebrow" data-aos="fade-up" data-aos-delay="150">Partout en France</h2>
+            <h3 class="tagline" data-aos="fade-up" data-aos-delay="250">Né à Strasbourg, disponible partout</h3>
+            <p data-aos="fade-up" data-aos-delay="350">À la base faite pour Strasbourg, l’application s’est ouverte à tout le pays : choisis ta ville, ton Resto U’ est là.</p>
 
             <dl class="stats">
-                {stats.map(({ value, label }) => (
-                    <div class="stat">
+                {stats.map(({ value, label }, i) => (
+                    <div class="stat" data-aos="flip-up" data-aos-delay={450 + i * 120}>
                         <dt>{label}</dt>
                         <dd>{value}</dd>
                     </div>
                 ))}
             </dl>
         </div>
-        <div class="right">
+        <div class="right" data-aos="zoom-in" data-aos-delay="300">
             <Map cities={cities} highlight="strasbourg" />
         </div>
     </div>

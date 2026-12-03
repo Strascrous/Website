@@ -5,25 +5,59 @@ interface Props {
     icon: AstroComponentFactory;
     title: string;
     description: string;
+    [attr: `data-${string}`]: string | number;
 }
 
-const { icon: Icon, title, description } = Astro.props;
+const { icon: Icon, title, description, ...attrs } = Astro.props;
 ---
 
-<div class="card">
-    <div class="icon"><Icon /></div>
-    <h3>{title}</h3>
-    <p>{description}</p>
+<div class="card-wrap" {...attrs}>
+    <div class="card">
+        <div class="icon"><Icon /></div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+    </div>
 </div>
 
 <style lang="scss">
+    .card-wrap {
+        display: flex;
+    }
+
     .card {
+        flex: 1;
+
         background: $fg;
         border-radius: 28px;
         padding: 32px;
 
         display: flex;
         flex-direction: column;
+
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+
+        &:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+
+            .icon :global(svg) {
+                transform: scale(1.1) rotate(-4deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: box-shadow 0.25s ease;
+
+            &:hover {
+                transform: none;
+
+                .icon :global(svg) {
+                    transform: none;
+                }
+            }
+        }
 
         h3 {
             margin-top: 12px;
@@ -34,6 +68,7 @@ const { icon: Icon, title, description } = Astro.props;
     .icon :global(svg) {
         width: 36px;
         height: 36px;
+        transition: transform 0.25s ease;
         :global(*) {
             color: $logo;
         }

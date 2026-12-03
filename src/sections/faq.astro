@@ -44,18 +44,20 @@ const schema = {
 ---
 
 <section id="faq">
-    <h2 class="highlight eyebrow">FAQ</h2>
-    <h3 class="tagline">Les questions qu’on nous pose souvent.</h3>
+    <h2 class="highlight eyebrow" data-aos="fade-up">FAQ</h2>
+    <h3 class="tagline" data-aos="fade-up" data-aos-delay="100">Les questions qu’on nous pose souvent.</h3>
 
     <div class="list">
-        {faq.map(({ question, answer }) => (
-            <details name="faq">
-                <summary>
-                    <span>{question}</span>
-                    <LucidePlus aria-hidden="true" />
-                </summary>
-                <p set:html={answer} />
-            </details>
+        {faq.map(({ question, answer }, i) => (
+            <div data-aos="fade-right" data-aos-delay={i * 70} data-aos-offset="20">
+                <details name="faq">
+                    <summary>
+                        <span>{question}</span>
+                        <LucidePlus aria-hidden="true" />
+                    </summary>
+                    <p set:html={answer} />
+                </details>
+            </div>
         ))}
     </div>
 

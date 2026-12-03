@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 
+import "aos/dist/aos.css";
 import "../styles/globals.scss";
 import Navbar from "../components/navbar.astro";
 
@@ -103,6 +104,18 @@ const embedJson = JSON.stringify(embed).replace(/</g, "\u003c");
 		</main>
 	</body>
 </html>
+
+<script>
+    import AOS from "aos";
+
+    AOS.init({
+        duration: 700,
+        easing: "ease-out-cubic",
+        offset: 60,
+        once: true,
+        disable: () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+</script>
 
 <style lang="scss">
     body {

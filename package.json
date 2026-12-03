@@ -14,11 +14,13 @@
   },
   "dependencies": {
     "@strascrous/data": "github:Strascrous/Data#generated/ts",
+    "aos": "^2.3.4",
     "astro": "^7.4.12",
     "sass": "^1.108.2"
   },
   "devDependencies": {
     "@iconify/json": "^2.2.557",
+    "@types/aos": "^3.0.8",
     "@types/node": "^26.6.6",
     "unplugin-icons": "^24.0.0"
   }

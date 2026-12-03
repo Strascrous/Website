@@ -92,7 +92,7 @@ const zones = [
 const allPoints = zones.flatMap((z) => z.points);
 const dots = allPoints
     .filter((c) => c.id !== highlight)
-    .map((c) => ({ ...c, delay: (c.x / width) * 1.2 }));
+    .map((c) => ({ ...c, delay: 0.6 + (c.x / width) * 1.2 }));
 
 const featured = allPoints.find((c) => c.id === highlight);
 const featuredPoint = featured && {
@@ -210,6 +210,7 @@ const featuredPoint = featured && {
         white-space: nowrap;
         box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
         pointer-events: none;
+        animation: label-in 0.5s 2s both cubic-bezier(.34, 1.56, .64, 1);
     }
 
     .zone-labels text {
@@ -240,6 +241,20 @@ const featuredPoint = featured && {
         }
     }
 
+    :global([data-aos]:not(.aos-animate)) .map {
+        .dots circle,
+        .label {
+            animation-play-state: paused;
+        }
+    }
+
+    @keyframes label-in {
+        from {
+            opacity: 0;
+            transform: translate(-100%, -50%) translateX(12px) scale(0.8);
+        }
+    }
+
     @keyframes pop {
         from {
             opacity: 0;
@@ -260,7 +275,8 @@ const featuredPoint = featured && {
 
     @media (prefers-reduced-motion: reduce) {
         .dots circle,
-        .featured .pulse {
+        .featured .pulse,
+        .label {
             animation: none;
         }
     }
