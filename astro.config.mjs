@@ -31,5 +31,8 @@ export default defineConfig({
             name: "Liter",
             cssVariable: "--font-liter"
         }
-    ]
+    ],
+    redirects: {
+        "/download": "https://play.google.com/store/apps/details?id=fr.strascrous.app"
+    }
 });
