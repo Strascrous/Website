@@ -16,14 +16,16 @@ import Mockup from "../assets/mockup.png";
         </div>
     </div>
     <div class="right" data-aos="zoom-in-left" data-aos-delay="200" data-aos-duration="1000">
-        <Image
-            src={Mockup}
-            alt="Écran de Strascrous affichant le menu du Resto U' Illkirch"
-            widths={[320, 480, 640, 969]}
-            sizes="(max-width: 900px) 70vw, 40vw"
-            loading="eager"
-            fetchpriority="high"
-        />
+        <div class="float" data-loop>
+            <Image
+                src={Mockup}
+                alt="Écran de Strascrous affichant le menu du Resto U' Illkirch"
+                widths={[320, 480, 640, 969]}
+                sizes="(max-width: 900px) 70vw, 40vw"
+                loading="eager"
+                fetchpriority="high"
+            />
+        </div>
     </div>
 </section>
 
@@ -96,6 +98,25 @@ import Mockup from "../assets/mockup.png";
             filter: blur(40px);
             z-index: -1;
             pointer-events: none;
+
+            :global(html.lite) & {
+                filter: none;
+            }
+        }
+
+        // Occupe toute la place de .right pour que l'image garde exactement la même taille qu'avant.
+        .float {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            justify-content: inherit;
+            align-items: center;
+
+            @media (prefers-reduced-motion: no-preference) {
+                :global(html:not(.lite)) & {
+                    animation: float 6s ease-in-out infinite;
+                }
+            }
         }
 
         img {
@@ -105,9 +126,13 @@ import Mockup from "../assets/mockup.png";
             width: auto;
             height: auto;
             object-fit: contain;
+            transform: rotate(-2deg);
             filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45))
                 drop-shadow(0 0 25px rgba($highlight, 0.15));
-            animation: float 6s ease-in-out infinite;
+
+            :global(html.lite) & {
+                filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.35));
+            }
         }
     }
 
@@ -165,14 +190,8 @@ import Mockup from "../assets/mockup.png";
     }
 
     @keyframes float {
-        0%, 100% { transform: translateY(0) rotate(-2deg); }
-        50% { transform: translateY(-12px) rotate(-1deg); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .right img {
-            animation: none;
-            transform: rotate(-2deg);
-        }
+        // L'image est déjà inclinée de -2deg : on anime seulement l'écart (-2deg → -1deg).
+        0%, 100% { transform: none; }
+        50% { transform: translateY(-12px) rotate(1deg); }
     }
 </style>

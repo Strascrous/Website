@@ -72,8 +72,16 @@ const schema = {
         const running = new WeakMap<HTMLDetailsElement, Animation>();
 
         const toggle = (details: HTMLDetailsElement, open: boolean) => {
-            const from = details.offsetHeight;
             running.get(details)?.cancel();
+
+            if (document.documentElement.classList.contains("lite")) {
+                details.classList.remove("closing");
+                details.style.overflow = "";
+                details.open = open;
+                return;
+            }
+
+            const from = details.offsetHeight;
 
             details.classList.toggle("closing", !open);
             if (open) details.open = true;
@@ -207,5 +215,9 @@ const schema = {
         details, details::details-content, summary :global(svg) {
             transition: none;
         }
+    }
+
+    :global(html.lite) details::details-content {
+        transition: none;
     }
 </style>

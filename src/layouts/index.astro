@@ -96,6 +96,73 @@ const embedJson = JSON.stringify(embed).replace(/</g, "\u003c");
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="theme-color" content="#b92e3a" />
         <script id="discord:component-embed" type="application/json" is:inline set:html={embedJson} />
+
+        <!--
+            Désactive les effets coûteux (flous, ombres filtrées, animations en boucle, transforms au scroll) quand le matériel ne suit pas.
+        -->
+        <script is:inline>
+            (() => {
+                const root = document.documentElement;
+                const KEY = "strascrous:lite";
+                const enable = () => {
+                    root.classList.add("lite");
+                    try { sessionStorage.setItem(KEY, "1"); } catch {}
+                };
+
+                let remembered = false;
+                try { remembered = sessionStorage.getItem(KEY) === "1"; } catch {}
+
+                const nav = navigator;
+                if (
+                    remembered ||
+                    (nav.deviceMemory ?? 8) <= 2 ||
+                    (nav.hardwareConcurrency ?? 8) <= 2 ||
+                    nav.connection?.saveData
+                ) {
+                    root.classList.add("lite");
+                    return;
+                }
+
+                // Vérifie les FPS en continues
+                const WINDOW = 90;
+                let last = 0, frames = 0, slow = 0, until = 0, running = false;
+
+                const tick = (now) => {
+                    if (root.classList.contains("lite") || document.hidden || now > until) {
+                        running = false;
+                        return;
+                    }
+                    if (last) {
+                        const dt = now - last;
+                        // Les très gros trous ne sont pas représentatifs
+                        if (dt < 250) {
+                            frames++;
+                            if (dt > 34) slow++;
+                        }
+                        if (frames >= WINDOW) {
+                            if (slow / frames > 0.3) return enable();
+                            frames = slow = 0;
+                        }
+                    }
+                    last = now;
+                    requestAnimationFrame(tick);
+                };
+
+                const watch = (ms) => {
+                    until = Math.max(until, performance.now() + ms);
+                    if (running) return;
+                    running = true;
+                    last = 0;
+                    requestAnimationFrame(tick);
+                };
+
+                // On laisse passer le chargement initial
+                addEventListener("load", () => setTimeout(() => {
+                    watch(6000);
+                    addEventListener("scroll", () => watch(2000), { passive: true });
+                }, 1000), { once: true });
+            })();
+        </script>
 	</head>
 	<body>
 	    <main>
@@ -113,8 +180,21 @@ const embedJson = JSON.stringify(embed).replace(/</g, "\u003c");
         easing: "ease-out-cubic",
         offset: 60,
         once: true,
-        disable: () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+        disable: () =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.classList.contains("lite"),
     });
+
+    // Met en pause les animations en boucle quand elles sont hors écran.
+    const loops = document.querySelectorAll<HTMLElement>("[data-loop]");
+    if (loops.length && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                (entry.target as HTMLElement).toggleAttribute("data-offscreen", !entry.isIntersecting);
+            }
+        });
+        loops.forEach((el) => observer.observe(el));
+    }
 </script>
 
 <style lang="scss">

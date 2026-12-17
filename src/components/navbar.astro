@@ -8,7 +8,7 @@
     </div>
 
     <div class="right">
-        <a href="#" class="download">Télécharger <span>l'application</span></a>
+        <a href="/download" class="download">Télécharger <span>l'application</span></a>
         <a href="https://github.com/Strascrous" target="_blank">GitHub</a>
         <a href="#faq">FAQ</a>
         <a href="#cities">Villes</a>
@@ -25,6 +25,12 @@
 </script>
 
 <style lang="scss">
+    @mixin opaque-nav {
+        background: rgba($fg, 0.95);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
     @keyframes nav-in {
         from {
             opacity: 0;
@@ -59,7 +65,7 @@
         padding: 16px 24px;
 
         transition:
-            top 0.3s ease,
+            translate 0.3s ease,
             padding 0.3s ease,
             background-color 0.3s ease,
             box-shadow 0.3s ease,
@@ -68,7 +74,7 @@
         animation: nav-in 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
 
         &.scrolled {
-            top: 16px;
+            translate: 0 -16px;
             padding: 10px 20px;
             width: calc(80% - 20px * 2);
 
@@ -77,6 +83,15 @@
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-color: rgba($fg, 0.5);
             box-shadow: 0 8px 32px rgba(#2A1022, 0.35);
+
+            // Le calcul du flou est trop cher sur du matériel modeste
+            :global(html.lite) & {
+                @include opaque-nav;
+            }
+
+            @media (prefers-reduced-transparency: reduce) {
+                @include opaque-nav;
+            }
 
             .left img {
                 height: 36px;

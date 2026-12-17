@@ -7,6 +7,17 @@
     scroll-behavior: smooth;
 }
 
+[data-offscreen] {
+    animation-play-state: paused !important;
+}
+
+html.lite [data-aos] {
+    transform: none !important;
+    transition-property: opacity !important;
+    transition-duration: .3s !important;
+    transition-delay: 0s !important;
+}
+
 .highlight {
     color: $highlight;
 }

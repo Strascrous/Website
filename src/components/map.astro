@@ -103,7 +103,11 @@ const featuredPoint = featured && {
 ---
 
 <figure class="map" aria-label={`Carte des ${cities.length} villes disponibles`}>
-    <div class="canvas" style={`aspect-ratio: ${width} / ${height};`}>
+    <div class="canvas" style={`aspect-ratio: ${width} / ${height};--map-width: ${width};`}>
+        {featuredPoint && (
+            <span class="pulse" data-loop style={`left: ${featuredPoint.left}%; top: ${featuredPoint.top}%;`} aria-hidden="true" />
+        )}
+
         <svg viewBox={`0 0 ${width} ${height}`} role="img">
             <g class="land">
                 {zones.map((z) => <path d={z.path} />)}
@@ -122,7 +126,6 @@ const featuredPoint = featured && {
             </g>
             {featuredPoint && (
                 <g class="featured">
-                    <circle class="pulse" cx={featuredPoint.x} cy={featuredPoint.y} r="12" />
                     <circle class="core" cx={featuredPoint.x} cy={featuredPoint.y} r="12">
                         <title>{featuredPoint.name}</title>
                     </circle>
@@ -171,7 +174,12 @@ const featuredPoint = featured && {
         transform-box: fill-box;
         transform-origin: center;
         transition: transform .2s ease, opacity .2s ease;
-        animation: pop .5s var(--delay) both cubic-bezier(.34, 1.56, .64, 1);
+
+        @media (prefers-reduced-motion: no-preference) {
+            :global(html:not(.lite)) & {
+                animation: pop .5s var(--delay) both cubic-bezier(.34, 1.56, .64, 1);
+            }
+        }
 
         &:hover {
             opacity: 1;
@@ -190,10 +198,23 @@ const featuredPoint = featured && {
             stroke: $logo;
             stroke-width: 5;
         }
+    }
 
-        .pulse {
-            fill: $highlight;
-            animation: pulse 2.4s ease-out infinite;
+    .pulse {
+        --size: 24;
+        position: absolute;
+        width: calc(100cqi * var(--size) / var(--map-width));
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: $highlight;
+        opacity: 0;
+        pointer-events: none;
+
+        @media (prefers-reduced-motion: no-preference) {
+            :global(html:not(.lite)) & {
+                animation: pulse 2.4s ease-out infinite;
+            }
         }
     }
 
@@ -210,7 +231,12 @@ const featuredPoint = featured && {
         white-space: nowrap;
         box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
         pointer-events: none;
-        animation: label-in 0.5s 2s both cubic-bezier(.34, 1.56, .64, 1);
+
+        @media (prefers-reduced-motion: no-preference) {
+            :global(html:not(.lite)) & {
+                animation: label-in 0.5s 2s both cubic-bezier(.34, 1.56, .64, 1);
+            }
+        }
     }
 
     .zone-labels text {
@@ -228,6 +254,10 @@ const featuredPoint = featured && {
 
         .featured circle {
             r: 16px;
+        }
+
+        .pulse {
+            --size: 32;
         }
 
         .zone-labels text {
@@ -270,14 +300,6 @@ const featuredPoint = featured && {
         to {
             opacity: 0;
             transform: scale(3.5);
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .dots circle,
-        .featured .pulse,
-        .label {
-            animation: none;
         }
     }
 </style>
